@@ -48,8 +48,8 @@ function makeTempDir(): string {
 
 describe('vault core', () => {
   let tempDir: string;
-  let consoleErrorSpy: MockInstance;
-  let consoleWarnSpy: MockInstance;
+  let consoleErrorSpy: MockInstance<[message?: any, ...optionalParams: any[]], void>;
+  let consoleWarnSpy: MockInstance<[message?: any, ...optionalParams: any[]], void>;
 
   beforeEach(() => {
     tempDir = makeTempDir();
