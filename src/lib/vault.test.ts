@@ -48,8 +48,8 @@ function makeTempDir(): string {
 
 describe('vault core', () => {
   let tempDir: string;
-  let consoleErrorSpy: ReturnType<typeof vi.spyOn>;
-  let consoleWarnSpy: ReturnType<typeof vi.spyOn>;
+  let consoleErrorSpy: ReturnType<typeof vi.spyOn<Console, 'error'>>;
+  let consoleWarnSpy: ReturnType<typeof vi.spyOn<Console, 'warn'>>;
 
   beforeEach(() => {
     tempDir = makeTempDir();
