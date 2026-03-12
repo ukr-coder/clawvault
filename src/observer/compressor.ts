@@ -698,7 +698,9 @@ export class Compressor {
     }
 
     if (inferredTaskType) {
-      type = type === 'fact' || type === 'commitment' ? inferredTaskType : type;
+      if (type === 'fact' || type === 'commitment') {
+        type = inferredTaskType;
+      }
       importance = Math.max(importance, inferredTaskType === 'commitment-unresolved' ? 0.72 : 0.65);
       confidence = Math.max(confidence, 0.8);
     }
